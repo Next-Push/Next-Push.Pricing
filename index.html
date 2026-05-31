@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next Push — Pricing Deck 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple-deep: #1C1845;
+      --purple-mid: #534AB7;
+      --purple-light: #EEEDFE;
+      --gold: #C4860F;
+      --gold-light: #FAC775;
+      --white: #F5F0FF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #F4F3FB;
+      color: #1C1845;
+    }
+
+    /* ── LAYOUT ── */
+    .page { max-width: 960px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 20px; }
+
+    section { border-radius: 20px; overflow: hidden; }
+
+    /* ── COVER ── */
+    .cover {
+      background: var(--purple-deep);
+      padding: 72px 60px;
+      position: relative;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(83,74,183,0.5) 0%, transparent 65%);
+      top: -100px; right: -60px;
+      pointer-events: none;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,134,15,0.35) 0%, transparent 65%);
+      bottom: -60px; left: 38%;
+      pointer-events: none;
+    }
+
+    .cover-inner { position: relative; z-index: 2; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+    }
+
+    .cover h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.0;
+      margin-bottom: 10px;
+    }
+
+    .cover-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(245,240,255,0.55);
+      letter-spacing: 0.5px;
+      margin-bottom: 36px;
+    }
+
+    .gold-rule { width: 52px; height: 2px; background: var(--gold); }
+
+    /* ── INTRO ── */
+    .intro {
+      background: var(--purple-light);
+      padding: 56px 60px;
+    }
+
+    .section-label {
+      font-size: 10.5px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .intro .section-label { color: var(--purple-mid); }
+
+    .intro h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--purple-deep);
+      line-height: 1.18;
+      margin-bottom: 18px;
+      max-width: 560px;
+    }
+
+    .intro p {
+      font-size: 15px;
+      font-weight: 300;
+      color: #3B3392;
+      line-height: 1.8;
+      max-width: 620px;
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      background: white;
+      border: 1px solid rgba(83,74,183,0.22);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--purple-mid);
+    }
+
+    /* ── PACKAGES ── */
+    .packages-section {
+      background: var(--purple-deep);
+      padding: 56px 60px;
+    }
+
+    .packages-section .section-label { color: var(--gold-light); }
+
+    .packages-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 36px;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .pkg {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pkg:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.2); }
+
+    .pkg.featured {
+      background: rgba(196,134,15,0.13);
+      border-color: rgba(196,134,15,0.45);
+    }
+
+    .pkg.featured:hover { border-color: rgba(196,134,15,0.7); }
+
+    .pkg-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--purple-deep);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+      width: fit-content;
+    }
+
+    .pkg-num {
+      font-size: 10.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .pkg h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .pkg-tagline {
+      font-size: 12.5px;
+      color: rgba(245,240,255,0.48);
+      font-weight: 300;
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .pkg-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-bottom: 22px;
+    }
+
+    .pkg-price span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(245,240,255,0.38);
+    }
+
+    .divider { width: 100%; height: 1px; background: rgba(255,255,255,0.1); margin-bottom: 20px; }
+
+    .includes-label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(245,240,255,0.38);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .features {
+      list-style: none;
+      flex: 1;
+    }
+
+    .features li {
+      font-size: 13px;
+      color: rgba(245,240,255,0.73);
+      font-weight: 300;
+      padding: 5px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .features li::before {
+      content: '';
+      width: 5px; height: 5px;
+      min-width: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 6px;
+    }
+
+    .deliverables {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .deliverables-label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.65;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .del-item {
+      font-size: 12.5px;
+      color: rgba(245,240,255,0.58);
+      font-weight: 300;
+      padding: 3px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .del-item::before {
+      content: '';
+      width: 3px; height: 3px;
+      min-width: 3px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      opacity: 0.45;
+    }
+
+    /* ── ADD-ONS ── */
+    .addons {
+      background: white;
+      padding: 56px 60px;
+      border: 1px solid rgba(83,74,183,0.1);
+    }
+
+    .addons .section-label { color: var(--purple-mid); }
+
+    .addons h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--purple-deep);
+      margin-bottom: 30px;
+    }
+
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 14px;
+    }
+
+    .addon {
+      background: var(--purple-light);
+      border: 1px solid rgba(83,74,183,0.14);
+      border-radius: 12px;
+      padding: 22px 20px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .addon:hover { transform: translateY(-2px); border-color: rgba(83,74,183,0.35); }
+
+    .addon-dot {
+      width: 34px; height: 34px;
+      background: var(--purple-mid);
+      border-radius: 9px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .addon-dot svg { width: 16px; height: 16px; fill: none; stroke: white; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .addon p {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--purple-deep);
+      line-height: 1.35;
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: var(--purple-deep);
+      padding: 72px 60px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(83,74,183,0.3) 0%, transparent 60%);
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .cta .eyebrow { position: relative; z-index: 2; margin-bottom: 14px; }
+
+    .cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      max-width: 500px;
+      position: relative; z-index: 2;
+    }
+
+    .cta p {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(245,240,255,0.5);
+      line-height: 1.7;
+      max-width: 400px;
+      margin-bottom: 40px;
+      position: relative; z-index: 2;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative; z-index: 2;
+      margin-bottom: 48px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--purple-deep);
+      border: none;
+      padding: 15px 36px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.18s, transform 0.18s;
+    }
+
+    .btn-primary:hover { background: #d9960f; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(245,240,255,0.55);
+      padding: 15px 36px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.18s, background 0.18s, transform 0.18s;
+    }
+
+    .btn-outline:hover { border-color: rgba(245,240,255,0.9); background: rgba(245,240,255,0.07); transform: translateY(-1px); }
+
+    .contact-strip {
+      width: 100%;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative; z-index: 2;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-item svg { width: 17px; height: 17px; fill: none; stroke: var(--gold-light); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .contact-item span {
+      font-size: 13.5px;
+      color: rgba(245,240,255,0.82);
+      font-weight: 400;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 12px 0 0;
+      font-size: 12px;
+      color: rgba(28,24,69,0.35);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      .packages-grid { grid-template-columns: 1fr; }
+      .cover h1 { font-size: 48px; }
+      .cover, .intro, .packages-section, .addons, .cta { padding: 44px 28px; }
+      .cta h2 { font-size: 34px; }
+    }
+
+    @media print {
+      body { background: white; }
+      .page { padding: 0; max-width: 100%; }
+      section { border-radius: 0; page-break-inside: avoid; }
+      .pkg:hover, .addon:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- COVER -->
+    <section class="cover">
+      <div class="cover-inner">
+        <p class="eyebrow">Service Pricing</p>
+        <h1>Next Push</h1>
+        <p class="cover-sub">Social Media Management &amp; Brand Growth</p>
+        <div class="gold-rule"></div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro">
+      <p class="section-label">Who We Are</p>
+      <h2>Strategy-led. Content-driven. Growth-focused.</h2>
+      <p>Next Push is a premium social media agency built for brands that want more than consistent posting — we build digital presence with intention. From strategy and creative direction to content execution and community management, everything we do is designed to position your brand with clarity and drive real growth.</p>
+      <div class="pillars">
+        <span class="pill">Brand Strategy</span>
+        <span class="pill">Social Media Management</span>
+        <span class="pill">Content Creation</span>
+        <span class="pill">Campaign Execution</span>
+        <span class="pill">Brand Growth</span>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="packages-section">
+      <p class="section-label">Service Packages</p>
+      <h2>Choose Your Level</h2>
+      <div class="packages-grid">
+
+        <!-- PKG 01 -->
+        <div class="pkg">
+          <p class="pkg-num">Package 01</p>
+          <h3>Starter Presence</h3>
+          <p class="pkg-tagline">Structure, consistency, and a cleaner digital presence.</p>
+          <div class="pkg-price">$500 <span>/ mo</span></div>
+          <div class="divider"></div>
+          <p class="includes-label">What's Included</p>
+          <ul class="features">
+            <li>1 Platform Management</li>
+            <li>Content Planning &amp; Scheduling</li>
+            <li>Caption Writing</li>
+            <li>Feed Supervision</li>
+            <li>Basic Creative Direction</li>
+            <li>Page &amp; Bio Optimization</li>
+            <li>Highlight Optimization</li>
+            <li>Creative Layout Arrangement</li>
+            <li>Basic Community Engagement</li>
+            <li>Monthly Performance Report</li>
+          </ul>
+          <div class="deliverables">
+            <p class="deliverables-label">Deliverables</p>
+            <div class="del-item">12 Monthly Posts</div>
+            <div class="del-item">Reels, Carousels &amp; Statics</div>
+            <div class="del-item">Weekly Story Support</div>
+          </div>
+        </div>
+
+        <!-- PKG 02 -->
+        <div class="pkg featured">
+          <span class="pkg-badge">Most Popular</span>
+          <p class="pkg-num">Package 02</p>
+          <h3>Growth &amp; Positioning</h3>
+          <p class="pkg-tagline">Stronger positioning, engagement, and strategic growth.</p>
+          <div class="pkg-price">$960 <span>/ mo</span></div>
+          <div class="divider"></div>
+          <p class="includes-label">Everything in Starter, plus</p>
+          <ul class="features">
+            <li>AI-Assisted Content Creation</li>
+            <li>Facebook Page Setup</li>
+            <li>Advanced Creative Direction</li>
+            <li>Aesthetic Feed Structuring</li>
+            <li>Community Management</li>
+            <li>Growth Strategy Support</li>
+            <li>Storytelling Content</li>
+            <li>Ads Management Support</li>
+            <li>Instagram Verification Guidance</li>
+            <li>Enhanced Analytics &amp; Reporting</li>
+          </ul>
+          <div class="deliverables">
+            <p class="deliverables-label">Deliverables</p>
+            <div class="del-item">14 Monthly Deliverables</div>
+            <div class="del-item">Increased Reel Content</div>
+            <div class="del-item">Interactive Story Strategy</div>
+          </div>
+        </div>
+
+        <!-- PKG 03 -->
+        <div class="pkg">
+          <p class="pkg-num">Package 03</p>
+          <h3>Full Brand Ecosystem</h3>
+          <p class="pkg-tagline">Full-scale digital management and premium positioning.</p>
+          <div class="pkg-price">$1,800 <span>/ mo</span></div>
+          <div class="divider"></div>
+          <p class="includes-label">Everything in Growth, plus</p>
+          <ul class="features">
+            <li>Full Brand Positioning Support</li>
+            <li>1 Additional Platform</li>
+            <li>Premium Campaign Execution</li>
+            <li>Advanced AI Content Systems</li>
+            <li>Customized Feed &amp; Layout System</li>
+            <li>Conversion-Focused Strategy</li>
+            <li>Influencer &amp; Collab Direction</li>
+            <li>Premium Community Management</li>
+            <li>Advanced Analytics &amp; Optimization</li>
+            <li>Priority Verification Assistance</li>
+          </ul>
+          <div class="deliverables">
+            <p class="deliverables-label">Deliverables</p>
+            <div class="del-item">16 Monthly Deliverables</div>
+            <div class="del-item">Campaign Content &amp; Story Systems</div>
+            <div class="del-item">High-Frequency Engagement</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ADD-ONS -->
+    <section class="addons">
+      <p class="section-label">Add-On Services</p>
+      <h2>Extend Your Scope</h2>
+      <div class="addons-grid">
+
+        <div class="addon">
+          <div class="addon-dot">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+          <p>AI-Powered Content Creation</p>
+        </div>
+
+        <div class="addon">
+          <div class="addon-dot">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <p>Motion Graphics &amp; Animation</p>
+        </div>
+
+        <div class="addon">
+          <div class="addon-dot">
+            <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <p>Copywriting &amp; Messaging</p>
+        </div>
+
+        <div class="addon">
+          <div class="addon-dot">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <p>Influencer Campaigns</p>
+        </div>
+
+        <div class="addon">
+          <div class="addon-dot">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <p>Community Management</p>
+        </div>
+
+        <div class="addon">
+          <div class="addon-dot">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          </div>
+          <p>Page Optimization</p>
+        </div>
+
+        <div class="addon">
+          <div class="addon-dot">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <p>Analytics &amp; Reporting</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <p class="eyebrow">Ready to Start?</p>
+      <h2>Let's build your brand together.</h2>
+      <p>Book a free discovery call and let's find the right package for where your brand is heading.</p>
+      <div class="btn-row">
+        <a href="mailto:info@thenextpush.com?subject=Discovery Call Request" class="btn-primary">Book a Discovery Call ↗</a>
+        <a href="https://instagram.com/nextpush_ng" target="_blank" class="btn-outline">Find Us on Instagram</a>
+      </div>
+      <div class="contact-strip">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>info@thenextpush.com</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>@nextpush_ng</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+234 904 990 3726</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>© Next Push. All rights reserved.</footer>
+
+  </div>
+</body>
+</html>
